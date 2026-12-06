@@ -87,7 +87,7 @@ async function openCase(id) {
     currentImages = snap.docs.map(d => d.data().data).filter(isImage);
     $("#dimages").innerHTML = currentImages.map((d, n) => `<a href="${d}" download="${esc(id)}-Bild${n + 1}.jpg"><img src="${d}" alt="Bild ${n + 1}"></a>`).join("") || "Keine Bilder.";
     $("#print").disabled = false;
-  } catch (err) { $("#dimages").textContent = "Bilder konnten nicht geladen werden: " + err.code; }
+  } catch (err) { $("#dimages").textContent = "Bilder konnten nicht geladen werden: " + err.code + " (PDF enthält dann keine Bilder)"; $("#print").disabled = false; }
 }
 $("#close").onclick = () => $("#detail").close();
 
@@ -105,7 +105,12 @@ async function save() {
   } catch (err) { $("#editerr").textContent = "Speichern fehlgeschlagen: " + err.code; return false; }
 }
 edit.onsubmit = e => { e.preventDefault(); save(); };
-$("#print").onclick = async () => { if (await save()) printCase(current, currentImages, { FIRMA, LOGOS, created: when(current.createdAt) }); };
+$("#print").onclick = () => {
+  const c = { ...current };
+  FIELDS.forEach(k => c[k] = edit.elements[k].value);
+  save(); // nicht abwarten: iOS erlaubt Drucken nur direkt nach dem Tipp
+  printCase(c, currentImages, { FIRMA, LOGOS, created: when(current.createdAt) });
+};
 $("#del").onclick = async () => {
   if (!confirm(`Fall ${current.id} samt Bildern endgültig löschen?`)) return;
   try {
