@@ -19,6 +19,6 @@ export const FIRMA = {
 export const NTFY_TOPIC = "avdija-notfall-17b8343933cd5501fbc6";
 
 // Logo-Dateien ins gleiche Verzeichnis hochladen. Fehlt eine, erscheint ein Platzhalter.
-export const LOGOS = ["logo1.png", "logo2.png", "logo3.png"];
+export const LOGOS = ["logo1.PNG", "logo2.PNG", "logo3.PNG"];
 
 export const SDK = "https://www.gstatic.com/firebasejs/12.18.0";
