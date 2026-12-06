@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dashboard – AVDIJA IT &amp; DIGITALSERVICE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="dash">
+<div id="screen">
+  <header class="top">
+    <div class="logos" id="logos"></div>
+    <h1>AVDIJA IT &amp; DIGITALSERVICE</h1>
+    <p class="muted">Notfall-Dashboard</p>
+  </header>
+  <main class="wide">
+    <form id="login" class="card">
+      <h2>Anmelden</h2>
+      <label>E-Mail<input name="email" type="email" required autocomplete="username"></label>
+      <label>Passwort<input name="pw" type="password" required autocomplete="current-password"></label>
+      <p class="error" id="loginerr"></p>
+      <button class="btn big">Anmelden</button>
+    </form>
+    <section id="app" hidden>
+      <div class="stats" id="stats"></div>
+      <div class="row wrap">
+        <input id="search" placeholder="Suche: Case-ID, Name, Telefon …">
+        <select id="filter"></select>
+        <button class="btn ghost" id="logout">Abmelden</button>
+      </div>
+      <p class="error" id="listerr"></p>
+      <div id="list"></div>
+    </section>
+  </main>
+  <dialog id="detail">
+    <form id="edit">
+      <div class="row"><h2 id="dtitle"></h2><button type="button" class="btn ghost" id="close">Schließen</button></div>
+      <div class="grid">
+        <label>Status<select name="status"></select></label>
+        <label>Priorität<select name="prio"></select></label>
+        <label>Art<select name="typ"></select></label>
+        <label>Name<input name="name" maxlength="100"></label>
+        <label>Firma<input name="firma" maxlength="100"></label>
+        <label>Telefon<input name="telefon" maxlength="40"></label>
+        <label>E-Mail<input name="email" maxlength="120"></label>
+        <label>Anschrift<input name="anschrift" maxlength="200"></label>
+        <label>Gerät / System<input name="geraet" maxlength="150"></label>
+        <label>Zeitpunkt<input name="zeitpunkt" type="datetime-local"></label>
+      </div>
+      <label>Beschreibung<textarea name="beschreibung" rows="5"></textarea></label>
+      <label>Bereits unternommen<textarea name="massnahmen" rows="3"></textarea></label>
+      <label>Interne Notizen<textarea name="notizen" rows="3"></textarea></label>
+      <label>Durchgeführte Lösung<textarea name="loesung" rows="3"></textarea></label>
+      <h3>Bilder</h3>
+      <div class="thumbs" id="dimages"></div>
+      <h3>Verlauf</h3>
+      <ul id="history"></ul>
+      <p class="error" id="editerr"></p>
+      <div class="row wrap">
+        <button class="btn" id="save">Speichern</button>
+        <button type="button" class="btn ghost" id="print" disabled>PDF drucken</button>
+        <button type="button" class="btn danger" id="del">Löschen</button>
+      </div>
+    </form>
+  </dialog>
+</div>
+<div id="printarea"></div>
+<script type="module" src="dashboard.js"></script>
+</body>
+</html>

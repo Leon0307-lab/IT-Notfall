@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IT-Notfall melden – AVDIJA IT &amp; DIGITALSERVICE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="logos" id="logos"></div>
+  <h1>AVDIJA IT &amp; DIGITALSERVICE</h1>
+  <p class="alarm"><span class="pulse"></span>IT-Notfall melden</p>
+  <a class="call" id="call" hidden></a>
+</header>
+<main>
+  <!-- Schritt 1: Anweisungen -->
+  <section id="guide" class="card">
+    <p class="warn">Brand, Rauch oder Stromschlag-Gefahr? <a href="tel:112">112 anrufen</a>.</p>
+    <div class="bar"><i id="bar"></i></div>
+    <p class="muted" id="count" aria-live="polite"></p>
+    <div id="slide" class="slide"></div>
+    <div class="row">
+      <button class="btn ghost" id="back">Zurück</button>
+      <button class="btn" id="next">Verstanden, weiter</button>
+    </div>
+    <button class="link" id="skip">Anweisungen überspringen →</button>
+  </section>
+
+  <!-- Schritt 2: Formular -->
+  <form id="form" class="card" hidden>
+    <h2>Was ist passiert?</h2>
+    <label>Name *<input name="name" required maxlength="100" autocomplete="name"></label>
+    <label>Firma<input name="firma" maxlength="100" autocomplete="organization"></label>
+    <label>Telefon *<input name="telefon" type="tel" required maxlength="40" autocomplete="tel"></label>
+    <label>E-Mail<input name="email" type="email" maxlength="120" autocomplete="email"></label>
+    <label>Anschrift / Standort<input name="anschrift" maxlength="200" autocomplete="street-address"></label>
+    <label>Art des Notfalls *<select name="typ" required></select></label>
+    <label>Dringlichkeit *<select name="prio" required></select></label>
+    <label>Betroffenes Gerät / System<input name="geraet" maxlength="150" placeholder="z. B. Windows-Laptop, Router"></label>
+    <label>Wann ist es passiert?<input name="zeitpunkt" type="datetime-local"></label>
+    <label>Beschreibung *<textarea name="beschreibung" required minlength="10" maxlength="4000" rows="5"></textarea></label>
+    <label>Was wurde bereits unternommen?<textarea name="massnahmen" maxlength="2000" rows="3"></textarea></label>
+    <label class="drop">Bilder hochladen (max. 5)<input id="files" type="file" accept="image/*" multiple></label>
+    <div id="thumbs" class="thumbs"></div>
+    <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="muted">Bitte keine Passwörter, PINs oder TANs eintragen oder fotografieren.</p>
+    <label class="check"><input type="checkbox" required> Ich bin einverstanden, dass meine Angaben und Bilder zur Bearbeitung gespeichert werden.</label>
+    <p class="error" id="error" role="alert"></p>
+    <button class="btn big" id="send">Notfall absenden</button>
+  </form>
+
+  <section id="done" class="card center" hidden>
+    <div class="tick">✓</div>
+    <h2>Meldung eingegangen</h2>
+    <p>Deine Case-ID:</p>
+    <p class="caseid" id="caseid"></p>
+    <p id="doneinfo" class="muted">Bitte notieren oder fotografieren.</p>
+    <button class="btn" onclick="location.reload()">Neue Meldung</button>
+  </section>
+</main>
+<footer id="footer"></footer>
+<script type="module" src="report.js"></script>
+</body>
+</html>

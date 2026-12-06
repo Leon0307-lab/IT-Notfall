@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function text(v, max) { return v is string && v.size() <= max; }
+
+    match /cases/{caseId} {
+      allow read, update, delete: if isAdmin();
+      allow create: if request.auth != null
+        && caseId.matches('^IT-[0-9]{8}-[A-Z0-9]{6}$')
+        && request.resource.data.keys().hasOnly(['name','firma','telefon','email','anschrift','typ','prio','geraet','zeitpunkt','beschreibung','massnahmen','status','bildAnzahl','ownerUid','createdAt'])
+        && request.resource.data.keys().hasAll(['name','telefon','typ','prio','beschreibung','status','bildAnzahl','ownerUid','createdAt'])
+        && text(request.resource.data.name, 100)
+        && text(request.resource.data.get('firma',''), 100)
+        && text(request.resource.data.telefon, 40)
+        && text(request.resource.data.get('email',''), 120)
+        && text(request.resource.data.get('anschrift',''), 200)
+        && text(request.resource.data.typ, 60)
+        && request.resource.data.prio in ['Kritisch','Hoch','Normal','Niedrig']
+        && text(request.resource.data.get('geraet',''), 150)
+        && text(request.resource.data.get('zeitpunkt',''), 30)
+        && text(request.resource.data.beschreibung, 4000)
+        && text(request.resource.data.get('massnahmen',''), 2000)
+        && request.resource.data.status == 'neu'
+        && request.resource.data.bildAnzahl is int
+        && request.resource.data.bildAnzahl >= 0 && request.resource.data.bildAnzahl <= 5
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.createdAt == request.time;
+
+      match /images/{imageId} {
+        allow read, update, delete: if isAdmin();
+        // Nur der Melder, nur beim eigenen frischen Fall, höchstens 5 Bilder
+        allow create: if request.auth != null
+          && imageId in ['1','2','3','4','5']
+          && get(/databases/$(database)/documents/cases/$(caseId)).data.ownerUid == request.auth.uid
+          && request.time < get(/databases/$(database)/documents/cases/$(caseId)).data.createdAt + duration.value(30, 'm')
+          && request.resource.data.keys().hasOnly(['data'])
+          && request.resource.data.data is string
+          && request.resource.data.data.size() <= 700000
+          && request.resource.data.data.matches('data:image/jpeg;base64,.*');
+      }
+    }
+
+    // Admins werden nur von Hand in der Firebase-Konsole angelegt
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+  }
+}
