@@ -1,9 +1,9 @@
 // ===== HIER ANPASSEN =====
 export const firebaseConfig = {
-  apiKey: "DEIN_API_KEY",
-  authDomain: "DEIN_PROJEKT.firebaseapp.com",
-  projectId: "DEIN_PROJEKT_ID",
-  appId: "DEINE_APP_ID"
+  apiKey: "AIzaSyAR2QvCkL4IIk91NAfCCwGSlppKOAb56pc",
+  authDomain: "avdija-it-notfall.firebaseapp.com",
+  projectId: "avdija-it-notfall",
+  appId: "1:1089476470115:web:0c4382eef0f074cec55f56"
 };
 
 export const FIRMA = {
